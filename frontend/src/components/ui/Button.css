@@ -1,9 +1,3 @@
-/* ==========================================================================
-   Botões — classes compartilhadas (.btn + variantes).
-   Ficam em um arquivo só porque são usadas por quase todos os componentes;
-   duplicar a mesma regra em cada CSS colocalizado seria código repetido.
-   ========================================================================== */
-
 .btn {
   display: inline-flex;
   align-items: center;
@@ -39,7 +33,6 @@
   opacity: 0.45;
 }
 
-/* Preenchido com a marca: a ação principal de cada tela. */
 .btn--primary {
   color: var(--accent-ink);
   background: var(--accent-strong);
@@ -98,7 +91,6 @@
   font-size: var(--text-base);
 }
 
-/* Quadrado, só ícone. */
 .btn--icon {
   width: 2.5rem;
   height: 2.5rem;

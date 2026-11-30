@@ -11,17 +11,6 @@ const SORT_OPTIONS = [
   { value: "team", label: "Tamanho do time" },
 ];
 
-/**
- * Área dos treinadores.
- *
- * Mostra os treinadores da coleção `trainers` do MongoDB com nome, insígnias e o time
- * — todos relacionamentos que já existem no arquivo. Nenhum vínculo é inventado
- * e nenhum treinador é omitido.
- *
- * `highlightId` vem da rota (`#/treinadores/3`): quando o usuário chega pelo
- * link "ver treinador" dos detalhes de um Pokémon, o card certo recebe foco e
- * destaque, em vez de deixar a pessoa procurando na lista.
- */
 export default function TrainersView({ highlightId, onOpenPokemon }) {
   const [sort, setSort] = useState("id");
   const allOfThem = allTrainers();
@@ -55,7 +44,7 @@ export default function TrainersView({ highlightId, onOpenPokemon }) {
           <p className="trainers-view__lead">
             Cada card traz os Pokémon que o <code>MongoDB</code> associa àquele
             treinador,
-            na ordem do arquivo. Clique em um Pokémon do time para abrir o dossiê dele —
+            na ordem do arquivo. Clique em um Pokémon do time para abrir o dossiê dele ,
             as setas de navegação andam pelo time daquele treinador.
           </p>
         </div>
@@ -82,7 +71,7 @@ export default function TrainersView({ highlightId, onOpenPokemon }) {
       <p className="trainers-view__note">
         <Icon name="info" size={15} />
         As imagens dos treinadores vêm dos sprites públicos do Pokémon Showdown. Quando
-        uma imagem não carrega, o card mostra as iniciais — os dados continuam completos.
+        uma imagem não carrega, o card mostra as iniciais, os dados continuam completos.
       </p>
     </div>
   );

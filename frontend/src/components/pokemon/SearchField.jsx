@@ -2,17 +2,6 @@ import { useId, useRef, useState } from "react";
 import Icon from "../ui/Icon";
 import "./SearchField.css";
 
-/**
- * Campo de pesquisa por nome ou número.
- *
- * A lista é filtrada a cada tecla (sem botão "pesquisar"): o `onChange` sobe o
- * valor e a tela recalcula o resultado. O `Escape` limpa o campo — é o atalho
- * que o usuário tenta instintivamente.
- *
- * Quando o campo está vazio e existe histórico, aparece um painel com os últimos
- * termos pesquisados. O painel fecha quando o foco sai de todo o conjunto
- * (`focusout` no contêiner), o que funciona tanto com mouse quanto com Tab.
- */
 export default function SearchField({
   value,
   onChange,

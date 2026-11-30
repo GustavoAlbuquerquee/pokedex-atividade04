@@ -4,9 +4,6 @@
   min-height: 0;
 }
 
-/* ==========================================================================
-   Lado visual
-   ========================================================================== */
 .details__hero {
   position: relative;
   display: flex;
@@ -54,8 +51,6 @@
   border-radius: var(--radius-full);
 }
 
-/* Número gigante atrás da arte: dá escala e identidade editorial ao painel.
-   Fica no topo, onde só a arte passa por cima — nunca sob o nome ou os botões. */
 .details__number {
   position: absolute;
   inset-block-start: 11%;
@@ -100,7 +95,6 @@
   gap: var(--space-2);
 }
 
-/* O tipo é clicável: filtra a Pokédex por ele. */
 .details__type-link {
   display: inline-flex;
   align-items: center;
@@ -153,24 +147,16 @@
   flex: 1;
 }
 
-/* ==========================================================================
-   Lado dos dados
-   ========================================================================== */
 .details__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
-  /* O recuo de cima deixa a primeira linha livre do botão de fechar do modal. */
   padding: calc(var(--space-8) + var(--space-6)) var(--space-6) var(--space-6);
   min-width: 0;
 }
 
-/* No desktop o painel tem altura fixa: a arte fica parada e só a coluna de
-   dados rola. Assim os botões "anterior/próximo" continuam sempre visíveis. */
 @media (width >= 901px) {
   .details {
-    /* Altura resolvida (e não só um máximo): sem ela a linha do grid cresceria
-       até o conteúdo e as colunas nunca ganhariam rolagem própria. */
     height: min(calc(100dvh - var(--space-12)), 840px);
     grid-template-rows: minmax(0, 1fr);
   }
@@ -182,7 +168,6 @@
   }
 }
 
-/* ---------- Destaques ---------- */
 .details__highlights {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -220,7 +205,6 @@
   color: var(--text-muted);
 }
 
-/* ---------- Seções ---------- */
 .details__section {
   display: flex;
   flex-direction: column;
@@ -256,7 +240,6 @@
   color: var(--text-muted);
 }
 
-/* ---------- Atributos ---------- */
 .details__stats {
   display: flex;
   flex-direction: column;
@@ -289,7 +272,6 @@
   line-height: var(--leading-snug);
 }
 
-/* ---------- Treinadores ---------- */
 .details__trainers {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
@@ -360,7 +342,6 @@
   color: var(--text-faint);
 }
 
-/* ---------- Compartilham tipo ---------- */
 .details__related {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
@@ -414,9 +395,6 @@
   align-self: flex-start;
 }
 
-/* ==========================================================================
-   Tablet e celular: as duas colunas viram uma pilha
-   ========================================================================== */
 @media (width <= 900px) {
   .details {
     grid-template-columns: 1fr;

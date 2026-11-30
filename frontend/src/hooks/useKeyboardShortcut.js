@@ -1,11 +1,5 @@
 import { useEffect } from "react";
 
-/**
- * Atalho de teclado global.
- *
- * Ignora o evento quando o foco está em um campo de texto, para não roubar a
- * digitação do usuário (exceto Escape, que deve funcionar em qualquer lugar).
- */
 const TEXT_FIELDS = new Set(["INPUT", "TEXTAREA", "SELECT"]);
 
 export default function useKeyboardShortcut(keys, handler, { enabled = true } = {}) {

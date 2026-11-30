@@ -10,9 +10,6 @@
   padding-inline-end: var(--space-10);
 }
 
-/* O campo de pesquisa cresce na horizontal dentro da barra da Pokédex
-   (`flex: 1 1 18rem`). Aqui o contêiner é uma coluna, então esse mesmo
-   `flex-grow` o esticaria na vertical: a altura volta a ser a do conteúdo. */
 .picker .search-field {
   flex: 0 0 auto;
 }

@@ -14,7 +14,6 @@
   border-radius: var(--radius-xs);
 }
 
-/* ---------- Abertura ---------- */
 .about-view__intro {
   position: relative;
   overflow: hidden;
@@ -76,7 +75,6 @@
   color: var(--text-primary);
 }
 
-/* ---------- Blocos ---------- */
 .about-view__block {
   padding: var(--space-5);
 }
@@ -123,7 +121,6 @@
   line-height: var(--leading-snug);
 }
 
-/* ---------- Listas de marcação ---------- */
 .about-view__list {
   display: flex;
   flex-direction: column;
@@ -144,7 +141,6 @@
   color: var(--success);
 }
 
-/* ---------- Créditos ---------- */
 .about-view__credits {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));

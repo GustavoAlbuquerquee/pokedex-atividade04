@@ -41,7 +41,6 @@
     padding: var(--space-3);
   }
 
-  /* No celular as chips de tipo sangram até a borda do painel. */
   .browser__toolbar .type-filter__chips {
     margin-inline: calc(var(--space-3) * -1);
     padding-inline: var(--space-3);

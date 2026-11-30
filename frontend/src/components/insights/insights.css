@@ -1,10 +1,3 @@
-/* ==========================================================================
-   Painel de estatísticas — MetricTile, TypeDistribution e RecordBoard.
-   Os três compartilham a mesma linguagem visual, por isso um CSS só para a
-   pasta, em vez de três arquivos com as mesmas regras repetidas.
-   ========================================================================== */
-
-/* ---------- MetricTile ---------- */
 .metric-tile {
   display: flex;
   flex-direction: column;
@@ -56,7 +49,6 @@
   line-height: var(--leading-snug);
 }
 
-/* ---------- TypeDistribution ---------- */
 .type-dist {
   display: flex;
   flex-direction: column;
@@ -120,7 +112,6 @@
   text-align: right;
 }
 
-/* ---------- RecordBoard ---------- */
 .records {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));

@@ -1,13 +1,6 @@
 import Icon from "./Icon";
 import "./FavoriteButton.css";
 
-/**
- * Estrela de favorito.
- *
- * `aria-pressed` comunica o estado (marcado/não marcado) em vez de só trocar o
- * ícone, e o rótulo diz o que o clique vai fazer com aquele Pokémon — "Adicionar
- * Pikachu aos favoritos" é mais útil que "Favoritar".
- */
 export default function FavoriteButton({
   pokemonName,
   active,

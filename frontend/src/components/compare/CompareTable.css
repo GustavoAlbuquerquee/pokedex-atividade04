@@ -9,7 +9,6 @@
   box-shadow: var(--shadow-glow), var(--rim-light);
 }
 
-/* ---------- Placar ---------- */
 .compare-table__summary {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -73,7 +72,6 @@
   color: var(--highlight);
 }
 
-/* ---------- Tabela ---------- */
 .compare-table table {
   width: 100%;
   border-collapse: collapse;
@@ -112,9 +110,6 @@
   vertical-align: middle;
 }
 
-/* ---------- Lados ---------- */
-/* As células continuam células de tabela (o alinhamento das colunas depende
-   disso); quem organiza valor e barra é o span interno. */
 .compare-table__side {
   width: 40%;
 }
@@ -143,7 +138,6 @@
   color: var(--text-primary);
 }
 
-/* Barras crescem do centro para fora. */
 .compare-table__bar {
   flex: 1;
   height: 8px;
@@ -175,7 +169,6 @@
   opacity: 0.45;
 }
 
-/* ---------- Coluna central ---------- */
 .compare-table__field {
   padding-inline: var(--space-3);
   white-space: nowrap;
@@ -198,7 +191,6 @@
   color: var(--accent);
 }
 
-/* ---------- Celular ---------- */
 @media (width <= 680px) {
   .compare-table {
     padding: var(--space-4) var(--space-3);

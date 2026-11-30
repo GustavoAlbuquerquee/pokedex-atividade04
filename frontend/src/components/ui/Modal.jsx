@@ -12,14 +12,6 @@ const FOCUSABLE = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(", ");
 
-/**
- * Sobreposição modal acessível, montada em portal no `document.body`.
- *
- * Cuida das quatro coisas que um modal precisa fazer e que quase sempre faltam:
- * trava a rolagem do fundo, prende o Tab dentro do painel, fecha no Escape e
- * devolve o foco ao elemento que o abriu. No celular ele vira uma folha que
- * sobe de baixo, que é o gesto esperado nesse tamanho de tela.
- */
 export default function Modal({
   open,
   onClose,
@@ -31,7 +23,6 @@ export default function Modal({
   const panelRef = useRef(null);
   const openerRef = useRef(null);
 
-  // Guarda quem abriu o modal para devolver o foco ao fechar.
   useEffect(() => {
     if (open) openerRef.current = document.activeElement;
   }, [open]);
@@ -42,7 +33,6 @@ export default function Modal({
     const { body } = document;
     const previousOverflow = body.style.overflow;
     const previousPadding = body.style.paddingRight;
-    // Compensa a largura da barra de rolagem para o fundo não "pular".
     const gap = window.innerWidth - document.documentElement.clientWidth;
     body.style.overflow = "hidden";
     if (gap > 0) body.style.paddingRight = `${gap}px`;

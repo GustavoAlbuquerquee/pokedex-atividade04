@@ -18,19 +18,6 @@ import "./PokemonDetails.css";
 
 const RELATED_LIMIT = 8;
 
-/**
- * Painel de detalhes de um Pokémon.
- *
- * Mostra tudo o que a atividade pede (identificação, imagem, tipos e os seis
- * atributos com barras) e as informações adicionais que *já existem* nos dados:
- * os treinadores que têm aquele Pokémon, outros Pokémon que compartilham tipo e
- * a posição de cada atributo entre todos. Nada aqui é inventado — tudo é
- * calculado a partir dos dados da API.
- *
- * `order` é a lista de IDs na ordem em que o usuário está vendo (filtrada e
- * ordenada), então "anterior/próximo" segue exatamente o que está na tela, e
- * não a ordem numérica. As setas do teclado fazem a mesma navegação.
- */
 export default function PokemonDetails({
   pokemon,
   order,
@@ -74,7 +61,6 @@ export default function PokemonDetails({
         "--type-2-rgb": (secondary ?? primary).rgb,
       }}
     >
-      {/* ---------------- Lado visual ---------------- */}
       <div className="details__hero">
         <span className="details__aura" aria-hidden="true" />
 
@@ -163,7 +149,6 @@ export default function PokemonDetails({
         </nav>
       </div>
 
-      {/* ---------------- Lado dos dados ---------------- */}
       <div className="details__body">
         <section className="details__highlights" aria-label="Destaques">
           <div className="highlight">
@@ -229,7 +214,7 @@ export default function PokemonDetails({
 
           <p className="details__scale">
             As barras usam a escala de 0 a {STAT_MAX}, o maior valor possível de um
-            atributo base — assim dois Pokémon podem ser comparados a olho.
+            atributo base, assim dois Pokémon podem ser comparados a olho.
           </p>
         </section>
 

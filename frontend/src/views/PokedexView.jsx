@@ -3,13 +3,6 @@ import PokedexBrowser from "../components/pokemon/PokedexBrowser";
 import Icon from "../components/ui/Icon";
 import "./PokedexView.css";
 
-/**
- * Tela principal: a Pokédex completa.
- *
- * Acima da barra de ferramentas fica um painel de abertura com a identidade do
- * projeto e os três números que situam o usuário no acervo. Abaixo, o
- * `PokedexBrowser`, que é o mesmo componente usado em Favoritos.
- */
 export default function PokedexView({ onRandom, onCreate, ...browserProps }) {
   const pokemon = allPokemon();
 

@@ -1,13 +1,6 @@
 import Icon from "./Icon";
 import "./SegmentedControl.css";
 
-/**
- * Grupo de opções mutuamente exclusivas (densidade da grade, modo do filtro).
- *
- * Usa `role="radiogroup"` em vez de botões soltos para o leitor de tela anunciar
- * a opção escolhida dentro do grupo e para as setas do teclado navegarem entre
- * elas, como o usuário espera de um controle desse tipo.
- */
 export default function SegmentedControl({ label, options, value, onChange, size = "md" }) {
   function onKeyDown(event) {
     const delta = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];

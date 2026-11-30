@@ -1,11 +1,3 @@
-/**
- * Ponto de entrada.
- *
- * A ordem dos imports de CSS é intencional: tokens e base primeiro, depois os
- * estilos compartilhados de botão e ícone e, só então, o App — que arrasta
- * consigo o CSS de cada componente. Como o bundler preserva essa ordem, as
- * regras mais específicas entram depois das genéricas na cascata.
- */
 import "./styles/tokens.css";
 import "./styles/base.css";
 import "./components/ui/Button.css";

@@ -36,7 +36,6 @@
 .search-field__input {
   flex: 1;
   min-width: 0;
-  /* 16px evita o zoom automático do iOS ao focar o campo. */
   padding-block: 0.68rem;
   font-size: max(16px, var(--text-base));
   color: var(--text-primary);
@@ -69,7 +68,6 @@
   background: var(--surface-3);
 }
 
-/* ---------- Histórico ---------- */
 .search-field__history {
   position: absolute;
   inset-block-start: calc(100% + var(--space-2));

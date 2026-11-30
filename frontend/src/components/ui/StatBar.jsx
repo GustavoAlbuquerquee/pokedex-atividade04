@@ -2,16 +2,6 @@ import { STAT_MAX } from "../../config/appConfig";
 import Icon from "./Icon";
 import "./StatBar.css";
 
-/**
- * Um atributo: rótulo, valor e barra de progresso.
- *
- * A barra é `aria-hidden` porque o valor já está escrito ao lado em texto —
- * repetir viraria ruído em leitor de tela. A escala é sempre 0..STAT_MAX (255),
- * o máximo possível de um atributo base, para as barras de dois Pokémon
- * diferentes serem comparáveis a olho.
- *
- * `delay` escalona o crescimento das barras quando um painel abre.
- */
 export default function StatBar({
   stat,
   value,

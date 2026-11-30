@@ -32,7 +32,6 @@
   cursor: pointer;
 }
 
-/* O menu aberto é desenhado pelo sistema: as opções precisam de cor explícita. */
 .sort-control__select option {
   color: var(--text-primary);
   background: var(--surface-1);

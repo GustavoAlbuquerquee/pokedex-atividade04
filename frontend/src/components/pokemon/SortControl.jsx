@@ -3,17 +3,6 @@ import { SORT_FIELDS } from "../../services/pokedexQuery";
 import Icon from "../ui/Icon";
 import "./SortControl.css";
 
-/**
- * Ordenação: campo + direção.
- *
- * O campo usa um `<select>` nativo de propósito. Um menu próprio ficaria mais
- * "desenhado", mas o nativo já vem com teclado, leitor de tela e, no celular,
- * a roleta do sistema — que é melhor que qualquer lista que eu desenhasse.
- * A estilização fica no invólucro, não no controle.
- *
- * As opções vêm de `SORT_FIELDS`, derivado dos seis atributos: acrescentar um
- * atributo ao domínio acrescenta a opção aqui sem tocar neste componente.
- */
 export default function SortControl({ sort, onFieldChange, onToggleDirection }) {
   const id = useId();
   const ascending = sort.direction === "asc";

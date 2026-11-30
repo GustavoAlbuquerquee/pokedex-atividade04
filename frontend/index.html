@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Pokédex Atlas — por Gustavo Albuquerque</title>
+    <title>Pokédex Atlas, por Gustavo Albuquerque</title>
 
     <meta
       name="description"
@@ -15,7 +15,6 @@
 
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
 
-    <!-- Tipografia: Sora para títulos e interface, Inter para texto (Google Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -23,12 +22,6 @@
       rel="stylesheet"
     />
 
-    <!--
-      Tema aplicado antes de o React carregar.
-      Sem isto a página abriria no tema escuro padrão e "piscaria" para o claro
-      quando o React lesse a preferência salva. O mesmo valor é lido de volta
-      pelo hook useTheme, então HTML e React nunca discordam.
-    -->
     <script>
       (function () {
         var theme = "dark";
@@ -36,9 +29,7 @@
           var saved = window.localStorage.getItem("atlas:theme");
           if (saved === "light" || saved === "dark") theme = saved;
           else if (window.matchMedia("(prefers-color-scheme: light)").matches) theme = "light";
-        } catch (e) {
-          /* armazenamento bloqueado: segue no tema escuro */
-        }
+        } catch (e) {}
         document.documentElement.dataset.theme = theme;
         document.documentElement.style.colorScheme = theme;
       })();

@@ -36,7 +36,6 @@ import StatsView from "./views/StatsView";
 import TrainersView from "./views/TrainersView";
 import "./App.css";
 
-/** Telas com conteúdo de lista — as que o botão "fechar detalhes" pode devolver. */
 const LIST_VIEWS = new Set(["pokedex", "favoritos", "treinadores", "estatisticas", "comparar"]);
 
 const PAGE_META = {
@@ -48,15 +47,6 @@ const PAGE_META = {
   sobre: { title: "Sobre", subtitle: `${APP.name} · ${APP.author}` },
 };
 
-/**
- * Orquestrador da aplicação.
- *
- * Aqui ficam apenas três coisas: a composição das telas, o estado que é
- * realmente global (tema, favoritos, comparação, histórico, rota) e a navegação
- * entre elas. Toda regra de dados mora em `services/`, todo estado de uma tela
- * mora na própria tela ou em um hook — o que mantém este arquivo legível em vez
- * de virar o depósito de tudo.
- */
 export default function App() {
   const { theme, toggleTheme } = useTheme();
   const favorites = useFavorites();
@@ -71,7 +61,6 @@ export default function App() {
   const [toDelete, setToDelete] = useState(null);
   const [notice, setNotice] = useState("");
 
-  /** Grade ou lista — preferência de exibição, guardada entre visitas. */
   const [storedView, setStoredView] = useLocalStorage(
     STORAGE_KEYS.density,
     "grid",
@@ -79,32 +68,16 @@ export default function App() {
   );
   const view = storedView === "list" ? "list" : "grid";
 
-  /**
-   * Contexto do dossiê aberto: a ordem pela qual anterior/próximo navega e a
-   * rota para onde o fechamento volta. Fica em estado porque não cabe na URL
-   * sem poluí-la, mas o Pokémon aberto *está* na URL — então o endereço é
-   * compartilhável e o botão "voltar" do navegador funciona.
-   */
   const [detailsContext, setDetailsContext] = useState({
     order: allPokemonIds(),
     returnPath: "pokedex",
   });
 
-  /** Pedido de filtro por tipo vindo de outra tela (detalhes, estatísticas). */
   const [pendingType, setPendingType] = useState(null);
 
   const isDetails = route.view === "pokemon";
   const openPokemon = isDetails ? pokemonById(route.param) : null;
 
-  /**
-   * Ordem efetiva do dossê aberto.
-   *
-   * Normalmente é a lista pela qual o usuário chegou (o resultado filtrado, ou o
-   * time de um treinador). Mas o Pokémon também pode vir de fora dessa lista —
-   * por um endereço colado, pelo botão "voltar" do navegador ou pelos recordes
-   * das estatísticas. Nesse caso a ordem guardada não o contém e "anterior/
-   * próximo" ficariam mortos: aí vale a Pokédex inteira.
-   */
   const detailsOrder = useMemo(() => {
     if (!openPokemon) return allPokemonIds();
     return detailsContext.order.includes(openPokemon.id)
@@ -112,7 +85,6 @@ export default function App() {
       : allPokemonIds();
   }, [openPokemon, detailsContext.order]);
 
-  // Rota desconhecida (ou dossiê aberto) cai na tela guardada no contexto.
   const activeView = useMemo(() => {
     if (isDetails) {
       const base = detailsContext.returnPath.split("/")[0];
@@ -121,13 +93,6 @@ export default function App() {
     return PAGE_META[route.view] ? route.view : "pokedex";
   }, [isDetails, route.view, detailsContext.returnPath]);
 
-  /**
-   * Trocar de tela volta ao topo.
-   *
-   * Sem isto, sair de uma Pokédex rolada até o #120 e entrar em "Sobre"
-   * abriria a página no meio. A rolagem só é reposta quando a *tela* muda:
-   * abrir e fechar um dossê mantém o usuário onde estava na lista.
-   */
   const lastView = useRef(activeView);
   useEffect(() => {
     if (lastView.current === activeView) return;
@@ -140,15 +105,11 @@ export default function App() {
     [route.segments],
   );
 
-  // ---------------------------------------------------------------- navegação
   const openDetails = useCallback(
     (id, order = allPokemonIds()) => {
-      // Sem repetições: o time do Koga tem três Venonat, e "anterior/próximo"
-      // precisa de uma lista em que cada ID apareça uma única vez.
       const list = order.length > 0 ? [...new Set(order)] : allPokemonIds();
       setDetailsContext((current) => ({
         order: list,
-        // Abrir um Pokémon a partir de outro dossiê mantém o destino do "fechar".
         returnPath: route.view === "pokemon" ? current.returnPath : currentPath,
       }));
       navigate(`pokemon/${id}`);
@@ -160,7 +121,6 @@ export default function App() {
     replace(detailsContext.returnPath || "pokedex");
   }, [replace, detailsContext.returnPath]);
 
-  /** Navega dentro do dossiê sem empilhar uma entrada por Pokémon visitado. */
   const goToPokemon = useCallback((id) => replace(`pokemon/${id}`), [replace]);
 
   const openRandom = useCallback(() => {
@@ -186,7 +146,6 @@ export default function App() {
 
   const goToPokedex = useCallback(() => navigate("pokedex"), [navigate]);
 
-  /** A balança dos cards é um interruptor: marcada, desmarca. */
   const toggleCompare = useCallback(
     (id) => (compare.has(id) ? compare.remove(id) : compare.add(id)),
     [compare],
@@ -239,7 +198,6 @@ export default function App() {
     setNotice(`${target.name} excluído`);
   }
 
-  // ------------------------------------------------------------------- partes
   const navItems = useMemo(
     () => [
       { id: "pokedex", label: "Pokédex", shortLabel: "Pokédex", icon: "pokeball" },

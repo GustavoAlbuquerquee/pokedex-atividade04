@@ -46,7 +46,6 @@
   animation-delay: var(--stat-delay);
 }
 
-/* ---------- Compacta: a dos cards (três colunas por linha) ---------- */
 .stat-bar--compact {
   grid-template-columns: 2.4rem 1fr;
   grid-template-areas:
@@ -75,7 +74,6 @@
   height: 4px;
 }
 
-/* ---------- Completa: a dos detalhes e da comparação ---------- */
 .stat-bar--full {
   grid-template-columns: minmax(6.5rem, 10rem) 2.75rem 1fr;
   font-size: var(--text-sm);
@@ -92,7 +90,6 @@
   font-weight: 700;
 }
 
-/* ---------- Empilhada: usada em telas estreitas nos detalhes ---------- */
 .stat-bar--stacked {
   grid-template-columns: 1fr auto;
   grid-template-areas:

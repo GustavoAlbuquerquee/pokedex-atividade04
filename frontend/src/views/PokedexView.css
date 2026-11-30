@@ -4,9 +4,6 @@
   gap: var(--space-6);
 }
 
-/* ==========================================================================
-   Painel de abertura
-   ========================================================================== */
 .hero {
   position: relative;
   display: grid;
@@ -77,7 +74,6 @@
   border-radius: var(--radius-xs);
 }
 
-/* ---------- Três números ---------- */
 .hero__stats {
   position: relative;
   z-index: 1;

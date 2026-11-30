@@ -1,12 +1,6 @@
 import SmartImage from "../ui/SmartImage";
 import "./insights.css";
 
-/**
- * Recordistas: quem tem o maior valor em cada atributo e no total.
- *
- * Cada item abre os detalhes daquele Pokémon, então a tabela de recordes também
- * funciona como atalho de navegação.
- */
 export default function RecordBoard({ records, onOpenPokemon }) {
   return (
     <ul className="records">

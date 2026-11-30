@@ -15,18 +15,6 @@ const VIEW_OPTIONS = [
   { value: "list", icon: "rows", title: "Ver em lista" },
 ];
 
-/**
- * Superfície de navegação da Pokédex: barra de ferramentas + resultado.
- *
- * É usada tanto pela tela da Pokédex quanto pela de Favoritos — a única
- * diferença entre elas é a lista base e a mensagem de lista vazia, que chegam
- * por prop. Reaproveitar o componente garante que pesquisa, filtro, ordenação e
- * carregamento progressivo se comportem igual nas duas.
- *
- * `externalTypeFilter` permite que outra tela (os detalhes, as estatísticas)
- * mande "mostre o tipo Fogo": o efeito aplica o pedido uma vez e o devolve
- * limpo, para o usuário continuar livre de mexer nos filtros depois.
- */
 export default function PokedexBrowser({
   baseList,
   favoriteIds,
@@ -49,18 +37,13 @@ export default function PokedexBrowser({
   const query = usePokedexQuery(baseList);
   const { results } = query;
 
-  // Pedido de filtro vindo de outra tela.
   useEffect(() => {
     if (!externalTypeFilter) return;
     query.setSearch("");
     query.setTypes([externalTypeFilter]);
     onExternalTypeFilterApplied?.();
-    // `query` muda a cada render; o efeito depende apenas do pedido externo.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [externalTypeFilter]);
 
-  // Guarda no histórico apenas pesquisas que acharam algo, depois de o usuário
-  // parar de digitar — senão "p", "pi", "pik" entrariam todas na lista.
   const { search } = query;
   useEffect(() => {
     const term = search.trim();
@@ -69,8 +52,6 @@ export default function PokedexBrowser({
     return () => clearTimeout(timer);
   }, [search, results.length, onRememberSearch]);
 
-  // A ordem visível alimenta a navegação "anterior/próximo" dos detalhes.
-  // Memorizada para os cards (`memo`) não redesenharem a cada render do pai.
   const visibleOrder = useMemo(() => results.map((pokemon) => pokemon.id), [results]);
   const open = useCallback((id) => onOpen(id, visibleOrder), [onOpen, visibleOrder]);
 

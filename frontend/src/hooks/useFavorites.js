@@ -2,14 +2,6 @@ import { useCallback, useMemo } from "react";
 import { STORAGE_KEYS } from "../config/appConfig";
 import useLocalStorage from "./useLocalStorage";
 
-/**
- * Favoritos persistidos no localStorage.
- *
- * No armazenamento é um array de IDs (JSON simples e legível); na aplicação é um
- * Set, para a consulta `has(id)` de cada card ser O(1). O array é saneado na
- * leitura: entradas que não são número inteiro são descartadas, de modo que um
- * valor corrompido no navegador não derrube a tela.
- */
 export default function useFavorites() {
   const [ids, setIds] = useLocalStorage(STORAGE_KEYS.favorites, []);
 

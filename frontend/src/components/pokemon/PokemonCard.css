@@ -4,7 +4,6 @@
   animation-delay: var(--enter-delay);
 }
 
-/* ---------- Superfície clicável ---------- */
 .pokemon-card__surface {
   position: relative;
   display: grid;
@@ -24,7 +23,6 @@
     box-shadow var(--duration-base) var(--ease-out);
 }
 
-/* Brilho de topo: dá a sensação de superfície física, não de retângulo plano. */
 .pokemon-card__surface::before {
   content: "";
   position: absolute;
@@ -46,7 +44,6 @@
   transform: translateY(-2px) scale(0.995);
 }
 
-/* ---------- Aura do tipo ---------- */
 .pokemon-card__aura {
   position: absolute;
   inset-block-start: -38%;
@@ -71,7 +68,6 @@
   transform: scale(1.09);
 }
 
-/* Linha superior na cor do tipo: a "assinatura" do card. */
 .pokemon-card__ring {
   position: absolute;
   inset-block-start: 0;
@@ -88,7 +84,6 @@
   opacity: 0.75;
 }
 
-/* ---------- Número ---------- */
 .pokemon-card__id {
   position: absolute;
   inset-block-start: var(--space-4);
@@ -100,7 +95,6 @@
   letter-spacing: 0.04em;
 }
 
-/* ---------- Arte ---------- */
 .pokemon-card__art {
   position: relative;
   z-index: 1;
@@ -121,7 +115,6 @@
   transform: translateY(-6px) scale(1.07);
 }
 
-/* ---------- Identidade ---------- */
 .pokemon-card__identity {
   position: relative;
   z-index: 1;
@@ -145,7 +138,6 @@
   gap: var(--space-1);
 }
 
-/* ---------- Atributos (duas colunas de três) ---------- */
 .pokemon-card__stats {
   position: relative;
   z-index: 1;
@@ -156,7 +148,6 @@
   border-top: 1px solid var(--border-subtle);
 }
 
-/* ---------- Total ---------- */
 .pokemon-card__total {
   position: absolute;
   inset-block-start: var(--space-3);
@@ -182,7 +173,6 @@
   color: var(--text-secondary);
 }
 
-/* ---------- Ações sobrepostas ---------- */
 .pokemon-card__tools {
   position: absolute;
   inset-block-start: calc(var(--space-4) + 1.9rem);
@@ -198,7 +188,6 @@
     transform var(--duration-base) var(--ease-out);
 }
 
-/* No toque não existe hover: as ações ficam sempre visíveis. */
 .pokemon-card:hover .pokemon-card__tools,
 .pokemon-card:focus-within .pokemon-card__tools {
   opacity: 1;

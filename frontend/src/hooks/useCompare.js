@@ -3,13 +3,6 @@ import { STORAGE_KEYS } from "../config/appConfig";
 import { allPokemon } from "../services/pokedexRepository";
 import useLocalStorage from "./useLocalStorage";
 
-/**
- * Os dois Pokémon do comparador, persistidos para a escolha sobreviver ao recarregar.
- *
- * `slots` é sempre um array de dois elementos (ID ou null). Adicionar um terceiro
- * Pokémon substitui o segundo, o que mantém a regra da atividade (comparação
- * entre dois) sem precisar de aviso de erro.
- */
 const EMPTY = [null, null];
 
 export default function useCompare() {
@@ -32,7 +25,6 @@ export default function useCompare() {
       setStored((current) => {
         const next = [...(Array.isArray(current) ? current : EMPTY)];
         next[index] = pokemonId === null ? null : Number(pokemonId);
-        // O mesmo Pokémon nos dois lados não compara nada: limpa o outro slot.
         const other = index === 0 ? 1 : 0;
         if (next[other] !== null && next[other] === next[index]) next[other] = null;
         return [next[0] ?? null, next[1] ?? null];
@@ -41,7 +33,6 @@ export default function useCompare() {
     [setStored],
   );
 
-  /** Adiciona no primeiro slot livre; se os dois estiverem ocupados, troca o segundo. */
   const add = useCallback(
     (pokemonId) => {
       const id = Number(pokemonId);

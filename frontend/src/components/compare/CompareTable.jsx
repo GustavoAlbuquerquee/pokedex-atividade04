@@ -3,16 +3,6 @@ import { comparePokemon } from "../../services/pokedexInsights";
 import Icon from "../ui/Icon";
 import "./CompareTable.css";
 
-/**
- * Tabela de comparação entre dois Pokémon.
- *
- * As barras crescem do centro para fora, uma para cada lado: a diferença entre
- * os dois valores fica visível sem precisar ler os números. O lado vencedor de
- * cada atributo recebe destaque, e a diferença exata aparece no meio.
- *
- * É uma `<table>` de verdade porque é uma tabela de dados: isso dá cabeçalhos de
- * linha e coluna a quem usa leitor de tela, o que nenhuma pilha de `<div>` daria.
- */
 export default function CompareTable({ a, b }) {
   const { rows, winsA, winsB, overall } = comparePokemon(a, b);
   const colorA = `rgb(${a.types[0].rgb})`;

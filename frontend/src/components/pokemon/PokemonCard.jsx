@@ -7,17 +7,6 @@ import StatBar from "../ui/StatBar";
 import TypeBadge from "../ui/TypeBadge";
 import "./PokemonCard.css";
 
-/**
- * Card de um Pokémon na grade.
- *
- * Decisões de implementação que valem registro:
- * - O card inteiro é um `<button>`, para a área de clique ser o card e não só o
- *   nome. Favoritar e comparar ficam *fora* desse botão (um botão dentro de
- *   outro é HTML inválido e quebra o teclado), posicionados por cima.
- * - As duas cores de tipo alimentam a aura do fundo: um Pokémon de tipo duplo
- *   recebe um degradê entre as duas, o que dá identidade sem precisar de imagem.
- * - `memo`: favoritar um Pokémon redesenha só aquele card, não os 36 da tela.
- */
 function PokemonCard({ pokemon, favorite, inCompare, onOpen, onToggleFavorite, onToggleCompare, index = 0 }) {
   const [primary, secondary] = pokemon.types;
 

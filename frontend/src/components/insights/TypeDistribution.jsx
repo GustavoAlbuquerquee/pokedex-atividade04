@@ -1,15 +1,5 @@
 import "./insights.css";
 
-/**
- * Distribuição dos Pokémon por tipo.
- *
- * Barras horizontais ordenadas da maior para a menor, cada uma na cor do tipo.
- * A escala é relativa ao tipo mais numeroso (e não ao total), senão todas as
- * barras ficariam curtas e indistinguíveis.
- *
- * Clicar em um tipo leva para a Pokédex já filtrada por ele — a estatística
- * vira ponto de partida de navegação, não só um gráfico para olhar.
- */
 export default function TypeDistribution({ distribution, onSelectType }) {
   const max = Math.max(...distribution.map((item) => item.count), 1);
 

@@ -13,23 +13,12 @@ import { allPokemon } from "../services/pokedexRepository";
 import { decimal, plural } from "../utils/text";
 import "./StatsView.css";
 
-/**
- * Painel de estatísticas do acervo.
- *
- * Tudo nesta tela é calculado a partir dos dados da API — contagens,
- * médias, distribuição por tipo e recordistas. Serve a dois propósitos: dá uma
- * leitura de conjunto que card nenhum dá, e é a prova visível de que os dados
- * estão sendo lidos por inteiro.
- */
 export default function StatsView({ favoriteCount, onSelectType, onOpenPokemon }) {
   const pokemon = allPokemon();
   const overview = useMemo(() => datasetOverview(pokemon), [pokemon]);
   const distribution = useMemo(() => typeDistribution(pokemon), [pokemon]);
   const records = useMemo(() => recordHolders(pokemon), [pokemon]);
 
-  // Escala das barras: a média mais alta arredondada para a dezena seguinte.
-  // Usar a própria média máxima deixaria todas as barras quase cheias; usar 255
-  // (a escala real do atributo) deixaria todas quase vazias.
   const maxAverage = Math.max(...STATS.map((stat) => overview.averages[stat.key]));
   const averageScale = Math.ceil(maxAverage / 10) * 10;
 

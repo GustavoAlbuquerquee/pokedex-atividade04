@@ -26,7 +26,7 @@ const FEATURES = [
   {
     icon: "users",
     title: "Treinadores e insígnias",
-    text: "Os 12 treinadores do Script_Pokedex.sql, com insígnias e time — exatamente os vínculos que existem nos dados.",
+    text: "Os 12 treinadores do Script_Pokedex.sql, com insígnias e time, exatamente os vínculos que existem nos dados.",
   },
   {
     icon: "pencil",
@@ -51,13 +51,6 @@ const EXTRAS = [
   "Rotas por hash: cada tela e cada Pokémon têm endereço próprio e compartilhável",
 ];
 
-/**
- * Tela Sobre: autoria, escopo, fontes externas e decisões técnicas.
- *
- * Existe porque um projeto de portfólio tem de dizer quem fez, o que usa e de
- * onde vêm os dados. É também onde fica a documentação das fontes externas que a
- * atividade pede que sejam declaradas.
- */
 export default function AboutView() {
   return (
     <div className="about-view">
@@ -66,7 +59,7 @@ export default function AboutView() {
 
         <p className="eyebrow">Sobre o projeto</p>
         <h2 className="about-view__title">
-          {APP.name} — <span className="brand-text">{APP.tagline}</span>
+          {APP.name}, <span className="brand-text">{APP.tagline}</span>
         </h2>
 
         <p className="about-view__lead">
@@ -165,7 +158,7 @@ export default function AboutView() {
           <li>
             <Icon name="check" size={15} />
             CSS próprio com tokens de design, sem framework de UI e sem biblioteca de
-            ícones — os ícones são SVG desenhados no projeto
+            ícones, os ícones são SVG desenhados no projeto
           </li>
           <li>
             <Icon name="check" size={15} />

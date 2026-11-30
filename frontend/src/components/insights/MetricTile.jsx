@@ -1,12 +1,6 @@
 import Icon from "../ui/Icon";
 import "./insights.css";
 
-/**
- * Número único em destaque (quantos Pokémon, quantos treinadores, média...).
- *
- * `hint` é onde fica o contexto: um número solto não diz nada, "151 Pokémon —
- * todos os registros do arquivo" diz.
- */
 export default function MetricTile({ icon, label, value, hint, accent = false }) {
   return (
     <div className={`metric-tile${accent ? " is-accent" : ""}`}>

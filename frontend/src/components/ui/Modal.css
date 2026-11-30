@@ -65,7 +65,6 @@
   transform: rotate(90deg);
 }
 
-/* ---------- Celular: folha que sobe de baixo ---------- */
 @media (width <= 760px) {
   .modal {
     padding: 0;

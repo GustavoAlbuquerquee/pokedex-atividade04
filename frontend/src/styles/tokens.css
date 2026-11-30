@@ -1,16 +1,8 @@
-/* ==========================================================================
-   Pokédex Atlas — tokens de design
-   Fonte única de cores, tipografia, espaçamento, raios, sombras e tempos.
-   Nenhum componente define cor ou medida "solta": todos consomem daqui.
-   ========================================================================== */
-
 :root {
-  /* ---------- Tipografia ---------- */
   --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, monospace;
 
-  /* Escala tipográfica fluida (clamp: funciona de 360px a 1920px sem media query) */
   --text-2xs: 0.6875rem;
   --text-xs: 0.75rem;
   --text-sm: 0.8125rem;
@@ -30,7 +22,6 @@
   --tracking-wide: 0.04em;
   --tracking-caps: 0.12em;
 
-  /* ---------- Espaçamento (base 4px) ---------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -43,7 +34,6 @@
   --space-16: 4rem;
   --space-20: 5rem;
 
-  /* ---------- Raios ---------- */
   --radius-xs: 6px;
   --radius-sm: 10px;
   --radius-md: 14px;
@@ -51,7 +41,6 @@
   --radius-xl: 28px;
   --radius-full: 999px;
 
-  /* ---------- Movimento ---------- */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -60,52 +49,29 @@
   --duration-slow: 420ms;
   --duration-slower: 680ms;
 
-  /* ---------- Camadas ---------- */
   --z-nav: 20;
   --z-toolbar: 30;
   --z-overlay: 60;
   --z-modal: 70;
   --z-toast: 90;
 
-  /* ---------- Medidas de layout ---------- */
   --shell-max: 1480px;
   --sidenav-width: 248px;
   --sidenav-width-compact: 76px;
   --mobile-nav-height: 68px;
 
-  /* ---------- Marca ----------
-     Três cores dão a identidade do produto:
-
-       Midnight Black  #030407  principal — a base sobre a qual tudo assenta
-       Electric Cobalt #1558c9  secundária — a cor do que é interativo
-       Acid Lime       #d4ff24  terciária — a cor do que merece destaque
-
-     As três são fixas. O que varia por tema é como cada uma é usada: o
-     cobalto puro lido como texto sobre o preto dá 3,2:1, abaixo do mínimo
-     da WCAG, então o tema escuro usa um tom mais claro dele para texto e
-     guarda o cobalto cheio para preenchimentos. O lima faz o caminho
-     inverso: brilha no escuro e precisa escurecer no tema claro.
-     ------------------------------------------------------------------ */
   --brand-black: #030407;
   --brand-cobalt: #1558c9;
   --brand-lime: #d4ff24;
   --brand-gradient: linear-gradient(135deg, #1558c9 0%, #1b8fd6 52%, #d4ff24 100%);
 
-  /* O degrade acima e para preenchimento. Como texto, o cobalto cheio
-     nao alcanca 4,5:1 em nenhum dos dois temas, entao o texto em degrade
-     usa uma rampa propria, redefinida por tema mais abaixo. */
   --brand-gradient-text: var(--brand-gradient);
 }
 
-/* ==========================================================================
-   Tema escuro — o tema padrão do Atlas
-   ========================================================================== */
 :root,
 :root[data-theme="dark"] {
   color-scheme: dark;
 
-  /* As superfícies sobem a partir do Midnight Black, puxadas um grau para o
-     azul do cobalto a cada degrau: a elevação se lê sem precisar de borda. */
   --bg-deep: #030407;
   --bg-base: #05070d;
   --surface-1: #0a0e18;
@@ -124,14 +90,12 @@
   --text-faint: #7b8398;
   --text-inverse: #030407;
 
-  /* Cobalto clareado: 7,4:1 sobre o preto, legível como texto. */
   --accent: #5c9bff;
   --accent-strong: #1558c9;
   --accent-soft: rgb(21 88 201 / 26%);
   --accent-ink: #ffffff;
   --brand-gradient-text: linear-gradient(135deg, #5c9bff 0%, #7fd4f0 48%, #d4ff24 100%);
 
-  /* Lima no escuro: 17,7:1, o maior contraste da paleta. */
   --highlight: #d4ff24;
   --highlight-fill: #d4ff24;
   --highlight-ink: #030407;
@@ -140,8 +104,6 @@
   --warning: #ffc53d;
   --danger: #ff5b6e;
 
-  /* O foco é lima de propósito: precisa aparecer inclusive em cima do que
-     já é cobalto, e nenhum componente usa lima como fundo. */
   --focus-ring: #d4ff24;
 
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 60%);
@@ -149,7 +111,6 @@
   --shadow-lg: 0 24px 60px -18px rgb(0 0 0 / 84%);
   --shadow-glow: 0 0 0 1px rgb(255 255 255 / 6%), 0 18px 48px -22px rgb(0 0 0 / 92%);
 
-  /* Brilho interno que dá o "rim light" dos cards no escuro */
   --rim-light: inset 0 1px 0 rgb(255 255 255 / 7%);
   --card-sheen: linear-gradient(
     180deg,
@@ -160,9 +121,6 @@
   --art-drop-shadow: drop-shadow(0 18px 24px rgb(0 0 0 / 60%));
 }
 
-/* ==========================================================================
-   Tema claro
-   ========================================================================== */
 :root[data-theme="light"] {
   color-scheme: light;
 
@@ -184,15 +142,12 @@
   --text-faint: #6a7284;
   --text-inverse: #ffffff;
 
-  /* No claro o cobalto cheio já é legível: 6,4:1 sobre o branco. */
   --accent: #1558c9;
   --accent-strong: #1558c9;
   --accent-soft: rgb(21 88 201 / 12%);
   --accent-ink: #ffffff;
   --brand-gradient-text: linear-gradient(135deg, #1558c9 0%, #176a9e 50%, #52700a 100%);
 
-  /* O lima puro sobre branco dá 1,1:1. Como texto ele escurece; como
-     preenchimento continua sendo o lima, com tinta preta por cima. */
   --highlight: #52700a;
   --highlight-fill: #d4ff24;
   --highlight-ink: #030407;

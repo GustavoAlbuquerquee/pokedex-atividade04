@@ -1,14 +1,3 @@
-/**
- * Conjunto de ícones próprio, em SVG inline.
- *
- * Desenhados sobre a mesma grade de 24×24 e com o mesmo traço (2px, pontas
- * arredondadas), para a interface ter um só vocabulário visual. Ficar sem
- * biblioteca de ícones também evita somar ~50 kB ao bundle por uns vinte
- * glifos.
- *
- * Todos são decorativos (`aria-hidden`): o texto acessível fica no botão que os
- * usa, não no ícone.
- */
 const PATHS = {
   search: (
     <>

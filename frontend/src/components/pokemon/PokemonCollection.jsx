@@ -4,18 +4,6 @@ import PokemonCard from "./PokemonCard";
 import PokemonRow from "./PokemonRow";
 import "./PokemonCollection.css";
 
-/**
- * A lista de Pokémon renderizada com `map()`, em grade ou em linhas.
- *
- * Centraliza duas responsabilidades que não pertencem ao card: escolher a forma
- * de apresentação (`view`) e o carregamento progressivo. A sentinela invisível
- * no fim cresce a fatia quando entra na tela — e o botão "Carregar mais" existe
- * para quem navega por teclado ou tem o observador indisponível.
- *
- * Quando não há resultado, renderiza o estado vazio recebido por prop: assim a
- * mensagem pode ser específica da tela (Pokédex, Favoritos) sem este componente
- * precisar conhecer nenhuma delas.
- */
 export default function PokemonCollection({
   pokemons,
   view = "grid",

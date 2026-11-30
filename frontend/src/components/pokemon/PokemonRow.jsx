@@ -7,14 +7,6 @@ import SmartImage from "../ui/SmartImage";
 import TypeBadge from "../ui/TypeBadge";
 import "./PokemonRow.css";
 
-/**
- * O mesmo Pokémon em formato de linha, para a visão de lista.
- *
- * Existe porque comparar números entre muitos Pokémon é mais fácil em colunas
- * alinhadas do que em cards: aqui os seis atributos ficam em colunas fixas, com
- * uma microbarra sob cada número. Em telas estreitas as colunas viram uma faixa
- * com rolagem horizontal própria, em vez de encavalar.
- */
 function PokemonRow({
   pokemon,
   favorite,

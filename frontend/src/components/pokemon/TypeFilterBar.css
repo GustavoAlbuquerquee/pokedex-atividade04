@@ -30,7 +30,6 @@
   gap: var(--space-2);
 }
 
-/* ---------- Chip ---------- */
 .type-chip {
   display: inline-flex;
   align-items: center;
@@ -80,7 +79,6 @@
   cursor: not-allowed;
 }
 
-/* Marcada: preenche com a cor do tipo e usa a tinta de maior contraste. */
 .type-chip[aria-pressed="true"] {
   color: var(--type-ink);
   background: rgb(var(--type-rgb));
@@ -99,7 +97,6 @@
   background: color-mix(in srgb, var(--type-ink) 18%, transparent);
 }
 
-/* ---------- Chip "Todos" ---------- */
 .type-chip--all {
   color: var(--text-secondary);
 }
@@ -116,7 +113,6 @@
   background: color-mix(in srgb, var(--text-primary) 10%, transparent);
 }
 
-/* ---------- Celular: faixa com rolagem lateral ---------- */
 @media (width <= 760px) {
   .type-filter__chips {
     flex-wrap: nowrap;

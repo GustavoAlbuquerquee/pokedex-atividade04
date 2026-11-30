@@ -2,25 +2,11 @@ import { STATS } from "../domain/stats";
 import { allPokemon, allTrainers, allTypes } from "./pokedexRepository";
 import { countByType, valueOf } from "./pokedexQuery";
 
-/**
- * Leituras analíticas sobre o mesmo dataset: posições (ranks), médias,
- * distribuição por tipo e recordistas.
- *
- * São tudo estados derivados dos dados originais — nenhum atributo novo é
- * inventado, apenas calculado. A lista é lida do repositório a cada chamada, então
- * cadastros, edições e exclusões feitos pela API entram nas contas.
- */
-
-/**
- * Posição de um atributo entre todos (1 = maior valor).
- * Empates compartilham a posição: se dois Pokémon têm o maior HP, ambos são 1º.
- */
 export function rankOf(pokemon, field) {
   const value = valueOf(pokemon, field);
   return allPokemon().filter((other) => valueOf(other, field) > value).length + 1;
 }
 
-/** O atributo mais alto do Pokémon, com o valor e a posição entre todos. */
 export function strongestStat(pokemon) {
   const best = STATS.reduce((a, b) =>
     pokemon.stats[b.key] > pokemon.stats[a.key] ? b : a,
@@ -32,7 +18,6 @@ export function strongestStat(pokemon) {
   };
 }
 
-/** O atributo mais baixo do Pokémon, com valor e posição. */
 export function weakestStat(pokemon) {
   const worst = STATS.reduce((a, b) =>
     pokemon.stats[b.key] < pokemon.stats[a.key] ? b : a,
@@ -44,10 +29,6 @@ export function weakestStat(pokemon) {
   };
 }
 
-/**
- * Outros Pokémon que compartilham pelo menos um tipo com este, em ordem de
- * número. Usado na seção "da mesma família de tipos" dos detalhes.
- */
 export function sameTypeAs(pokemon, limit = Infinity) {
   const names = new Set(pokemon.types.map((t) => t.name));
   const related = allPokemon().filter(
@@ -56,7 +37,6 @@ export function sameTypeAs(pokemon, limit = Infinity) {
   return limit === Infinity ? related : related.slice(0, limit);
 }
 
-/** Média de cada atributo (e do total) na lista recebida. */
 export function averageStats(list = allPokemon()) {
   if (list.length === 0) {
     return { total: 0, ...Object.fromEntries(STATS.map((s) => [s.key, 0])) };
@@ -73,10 +53,6 @@ export function averageStats(list = allPokemon()) {
   return { ...averages, total: total / list.length };
 }
 
-/**
- * Distribuição por tipo, em ordem decrescente de quantidade.
- * Cada item traz o tipo completo (com cor) e a fração sobre o total da lista.
- */
 export function typeDistribution(list = allPokemon()) {
   const counts = countByType(list);
   return allTypes()
@@ -88,7 +64,6 @@ export function typeDistribution(list = allPokemon()) {
     .sort((a, b) => b.count - a.count || a.type.id - b.type.id);
 }
 
-/** O Pokémon com o maior valor em cada atributo (e no total). */
 export function recordHolders(list = allPokemon()) {
   const fields = [...STATS, { key: "total", label: "Total de atributos", short: "TOT" }];
   return fields.map((field) => {
@@ -105,7 +80,6 @@ export function recordHolders(list = allPokemon()) {
   });
 }
 
-/** Números gerais do arquivo de dados, para o painel de estatísticas. */
 export function datasetOverview(pokemon = allPokemon()) {
   const trainers = allTrainers();
   const dualType = pokemon.filter((p) => p.types.length > 1).length;
@@ -122,10 +96,6 @@ export function datasetOverview(pokemon = allPokemon()) {
   };
 }
 
-/**
- * Comparação entre dois Pokémon, atributo por atributo.
- * `winner` é "a", "b" ou "tie" — quem tem o valor maior naquele atributo.
- */
 export function comparePokemon(a, b) {
   const rows = [...STATS, { key: "total", label: "Total de atributos", short: "TOT" }].map(
     (field) => {

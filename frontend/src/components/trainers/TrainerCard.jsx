@@ -4,18 +4,6 @@ import Icon from "../ui/Icon";
 import SmartImage from "../ui/SmartImage";
 import "./TrainerCard.css";
 
-/**
- * Card de um treinador: imagem, nome, insígnias e o time completo.
- *
- * Os relacionamentos vêm prontos da API (coleção `trainers`) (campo `pokemonIds`) —
- * nada é inferido. A ordem e as repetições do arquivo são preservadas: o Koga
- * realmente tem três Venonat, então aparecem três, e a `key` da lista usa a
- * posição, porque o ID se repete.
- *
- * Clicar em um Pokémon do time abre os detalhes navegando *dentro do time*: as
- * setas "anterior/próximo" andam pelos Pokémon daquele treinador, não pela
- * Pokédex inteira.
- */
 export default function TrainerCard({ trainer, highlighted, onOpenPokemon }) {
   const titleId = `trainer-${trainer.id}-name`;
   const slots = Math.max(BADGE_SLOTS, trainer.badges);

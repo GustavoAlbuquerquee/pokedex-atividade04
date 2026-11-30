@@ -7,21 +7,6 @@ const MODE_OPTIONS = [
   { value: "any", label: "OU", title: "Aceita qualquer um dos tipos marcados" },
 ];
 
-/**
- * Filtro por tipo.
- *
- * Uma chip por tipo presente nos dados da API — a lista nunca é escrita à
- * mão, vem do próprio arquivo, com o contador de quantos Pokémon da lista atual
- * têm aquele tipo. Clicar de novo na chip tira o filtro.
- *
- * Como vários tipos podem ficar marcados ao mesmo tempo, o controle E/OU
- * aparece a partir do segundo tipo: "Planta E Venenoso" (os dois) é uma pergunta
- * diferente de "Planta OU Venenoso" (qualquer um deles). Ele só surge quando faz
- * diferença, para não poluir o caso comum de um tipo só.
- *
- * Chips com contador zero continuam visíveis, porém desativadas: esconder faria
- * a barra pular de tamanho a cada letra digitada na pesquisa.
- */
 export default function TypeFilterBar({
   types,
   counts,

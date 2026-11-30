@@ -3,13 +3,6 @@ import { allPokemon } from "../services/pokedexRepository";
 import PokedexBrowser from "../components/pokemon/PokedexBrowser";
 import EmptyState from "../components/ui/EmptyState";
 
-/**
- * Favoritos: a mesma experiência da Pokédex, restrita aos Pokémon marcados.
- *
- * A lista base é um estado derivado dos IDs salvos no localStorage, mantida na
- * ordem numérica da Pokédex. Pesquisa, filtros e ordenação são os mesmos, porque
- * o componente de navegação é o mesmo.
- */
 export default function FavoritesView({ favoriteIds, onGoToPokedex, onClearFavorites, ...rest }) {
   const pokemon = allPokemon();
   const favorites = useMemo(

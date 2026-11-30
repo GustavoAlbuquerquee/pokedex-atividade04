@@ -7,16 +7,6 @@ import SmartImage from "../ui/SmartImage";
 import SearchField from "../pokemon/SearchField";
 import "./PokemonPicker.css";
 
-/**
- * Seletor de Pokémon para o comparador.
- *
- * Reaproveita exatamente a mesma função de pesquisa da Pokédex
- * (`filterPokemon`), e não uma segunda implementação parecida — se a regra de
- * busca por nome ou número mudar, muda nos dois lugares de uma vez.
- *
- * `excludeId` esconde o Pokémon que já está no outro lado, para não existir uma
- * comparação de um Pokémon consigo mesmo.
- */
 export default function PokemonPicker({ open, onClose, onSelect, excludeId, title }) {
   const [search, setSearch] = useState("");
 

@@ -3,13 +3,6 @@ import SmartImage from "../ui/SmartImage";
 import TypeBadge from "../ui/TypeBadge";
 import "./CompareSlot.css";
 
-/**
- * Um dos dois lados da comparação.
- *
- * Vazio, é um alvo convidativo (não uma caixa cinza com "selecione"): mostra o
- * que fazer e abre o seletor. Preenchido, mostra a arte, a identificação e o
- * total, com as ações de trocar e remover.
- */
 export default function CompareSlot({ pokemon, side, winner, onPick, onClear }) {
   const label = side === "a" ? "Primeiro Pokémon" : "Segundo Pokémon";
 

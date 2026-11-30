@@ -2,13 +2,6 @@ import { useCallback, useMemo } from "react";
 import { SEARCH_HISTORY_SIZE, STORAGE_KEYS } from "../config/appConfig";
 import useLocalStorage from "./useLocalStorage";
 
-/**
- * Histórico dos últimos termos pesquisados, persistido no localStorage.
- *
- * Só entram termos com resultado — guardar uma busca que não achou nada não
- * ajuda ninguém. O termo mais recente fica no topo e repetições são promovidas
- * em vez de duplicadas.
- */
 export default function useSearchHistory() {
   const [stored, setStored] = useLocalStorage(STORAGE_KEYS.searchHistory, []);
 

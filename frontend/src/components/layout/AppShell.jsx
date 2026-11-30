@@ -2,14 +2,6 @@ import { APP } from "../../config/appConfig";
 import Icon from "../ui/Icon";
 import "./AppShell.css";
 
-/**
- * Moldura da aplicação: navegação lateral no desktop, barra inferior no celular
- * e a área de conteúdo.
- *
- * O shell só compõe — não sabe o que cada tela faz. Ele recebe a lista de rotas,
- * a rota atual e o conteúdo, o que deixa acrescentar uma tela nova a uma questão
- * de incluir um item em `NAV_ITEMS` no App.
- */
 export default function AppShell({
   items,
   current,
@@ -29,13 +21,12 @@ export default function AppShell({
         Ir para o conteúdo
       </a>
 
-      {/* ---------------- Navegação lateral (desktop) ---------------- */}
       <aside className="shell__side">
         <button
           type="button"
           className="shell__brand"
           onClick={() => onNavigate("pokedex")}
-          aria-label={`${APP.name} — ir para a Pokédex`}
+          aria-label={`${APP.name}, ir para a Pokédex`}
         >
           <span className="shell__brand-mark" aria-hidden="true">
             <Icon name="pokeball" size={22} />
@@ -98,14 +89,13 @@ export default function AppShell({
         </div>
       </aside>
 
-      {/* ---------------- Conteúdo ---------------- */}
       <div className="shell__main">
         <header className="shell__topbar">
           <button
             type="button"
             className="shell__topbar-brand"
             onClick={() => onNavigate("pokedex")}
-            aria-label={`${APP.name} — ir para a Pokédex`}
+            aria-label={`${APP.name}, ir para a Pokédex`}
           >
             <Icon name="pokeball" size={20} />
           </button>
@@ -153,7 +143,6 @@ export default function AppShell({
         </main>
       </div>
 
-      {/* ---------------- Navegação inferior (celular) ---------------- */}
       <nav className="shell__tabbar" aria-label="Seções">
         <ul>
           {primaryItems.map((item) => (
@@ -166,8 +155,6 @@ export default function AppShell({
               >
                 <span className="shell__tab-icon">
                   <Icon name={item.icon} size={20} />
-                  {/* O ponto sinaliza o que é do usuário (favoritos, comparação).
-                      Contagens fixas, como a de treinadores, não ganham ponto. */}
                   {item.badge && item.count > 0 && (
                     <span className="shell__tab-dot" aria-hidden="true" />
                   )}

@@ -1,16 +1,6 @@
 import { Component } from "react";
 import "./ErrorBoundary.css";
 
-/**
- * Rede de segurança da aplicação.
- *
- * Um erro de renderização em React, sem tratamento, apaga a tela inteira e
- * deixa o usuário com uma página branca. Este limite captura o erro, mostra uma
- * mensagem com saída e preserva o detalhe técnico para quem for depurar.
- *
- * É o único componente de classe do projeto — `componentDidCatch` não tem
- * equivalente em hooks.
- */
 export default class ErrorBoundary extends Component {
   state = { error: null };
 
@@ -19,7 +9,6 @@ export default class ErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    // Em desenvolvimento o console é onde se procura primeiro.
     console.error("Erro na interface da Pokédex:", error, info);
   }
 

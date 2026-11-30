@@ -1,13 +1,3 @@
-/**
- * Paleta e tradução dos tipos.
- *
- * O `name` em inglês continua sendo a chave que vem da API — é ele
- * que o filtro compara. O que esta camada acrescenta é apresentação: rótulo em
- * pt-BR e a cor da identidade visual do Atlas (paleta própria, calibrada para
- * ficar legível tanto no tema claro quanto no escuro).
- */
-
-/** Tipo atribuído a Pokémon que vêm sem tipo no banco (o Mew, #151). */
 export const TYPELESS = Object.freeze({ id: 0, name: "Typeless" });
 
 const PALETTE = {
@@ -31,12 +21,10 @@ const PALETTE = {
   Steel: { label: "Aço", color: "#9FADC2" },
 };
 
-/** Converte "#RRGGBB" em [r, g, b] normalizado (0..1). */
 function channels(hex) {
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 }
 
-/** Luminância relativa (WCAG 2.1) de uma cor hexadecimal. */
 function luminance(hex) {
   const [r, g, b] = channels(hex).map((c) =>
     c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4,
@@ -47,7 +35,6 @@ function luminance(hex) {
 const LIGHT_INK = "#FFFFFF";
 const DARK_INK = "#14161C";
 
-/** Escolhe entre tinta clara e escura a que tiver mais contraste sobre a cor. */
 function inkFor(hex) {
   const l = luminance(hex);
   const onLight = (l + 0.05) / (luminance(DARK_INK) + 0.05);
@@ -55,17 +42,12 @@ function inkFor(hex) {
   return onDark >= onLight ? LIGHT_INK : DARK_INK;
 }
 
-/** "#FF6B35" -> "255 107 53", para usar em rgb()/color-mix no CSS. */
 function rgbTriplet(hex) {
   return channels(hex)
     .map((c) => Math.round(c * 255))
     .join(" ");
 }
 
-/**
- * { id, name } da API -> { id, name, label, color, ink, rgb }
- * `ink` é a cor de texto legível sobre `color`; `rgb` alimenta variáveis CSS.
- */
 export function createPokemonType({ id, name }) {
   const info = PALETTE[name] ?? { label: name, color: PALETTE.Typeless.color };
   return Object.freeze({

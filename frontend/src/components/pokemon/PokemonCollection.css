@@ -19,8 +19,6 @@
   padding-block: var(--space-8) var(--space-4);
 }
 
-/* Sentinela do IntersectionObserver: fica acima do botão para o carregamento
-   começar antes de o usuário chegar ao fim da lista. */
 .collection__sentinel {
   position: absolute;
   inset-block-start: calc(var(--space-8) * -1);

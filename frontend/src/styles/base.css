@@ -1,7 +1,3 @@
-/* ==========================================================================
-   Pokédex Atlas — reset enxuto, base do documento e utilitários
-   ========================================================================== */
-
 *,
 *::before,
 *::after {
@@ -31,8 +27,6 @@ body {
   overflow-x: hidden;
 }
 
-/* Textura de fundo: dois halos muito suaves na cor da marca + grão.
-   Dá profundidade ao fundo escuro sem competir com o conteúdo. */
 body::before {
   content: "";
   position: fixed;
@@ -109,14 +103,12 @@ h4 {
   letter-spacing: var(--tracking-tight);
 }
 
-/* ---------- Foco visível consistente em todo o produto ---------- */
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: var(--radius-xs);
 }
 
-/* ---------- Scrollbar ---------- */
 * {
   scrollbar-width: thin;
   scrollbar-color: var(--border-strong) transparent;
@@ -138,10 +130,6 @@ h4 {
   background: var(--text-faint);
   background-clip: content-box;
 }
-
-/* ==========================================================================
-   Utilitários
-   ========================================================================== */
 
 .visually-hidden {
   position: absolute;
@@ -177,7 +165,6 @@ h4 {
   color: transparent;
 }
 
-/* Painel de vidro: a superfície padrão de toda a interface. */
 .panel {
   position: relative;
   background: var(--surface-1);
@@ -189,10 +176,6 @@ h4 {
 .panel--flush {
   border-radius: var(--radius-md);
 }
-
-/* ==========================================================================
-   Animações compartilhadas
-   ========================================================================== */
 
 @keyframes atlas-rise {
   from {
@@ -269,9 +252,6 @@ h4 {
   }
 }
 
-/* ==========================================================================
-   Acessibilidade: respeita "reduzir movimento" do sistema
-   ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

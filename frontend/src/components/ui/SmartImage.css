@@ -7,7 +7,6 @@
   opacity: 1;
 }
 
-/* Sprites pequenos ficam melhores ampliados sem suavização. */
 .smart-image.is-pixelated {
   image-rendering: pixelated;
 }

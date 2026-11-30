@@ -2,13 +2,6 @@ import { useCallback, useEffect } from "react";
 import { STORAGE_KEYS } from "../config/appConfig";
 import useLocalStorage, { TEXT_CODEC } from "./useLocalStorage";
 
-/**
- * Tema claro/escuro com preferência persistida.
- *
- * O index.html já aplica o tema certo em `data-theme` antes do React montar
- * (para a página não "piscar" no carregamento). Aqui o estado inicial é lido do
- * próprio atributo, o que mantém HTML e React na mesma verdade.
- */
 function currentFromDocument() {
   return document.documentElement.dataset.theme === "light" ? "light" : "dark";
 }

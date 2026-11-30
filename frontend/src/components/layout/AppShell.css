@@ -4,7 +4,6 @@
   min-height: 100dvh;
 }
 
-/* Link de pulo: invisível até receber foco pelo teclado. */
 .shell__skip {
   position: fixed;
   inset-block-start: var(--space-2);
@@ -25,9 +24,6 @@
   transform: none;
 }
 
-/* ==========================================================================
-   Navegação lateral
-   ========================================================================== */
 .shell__side {
   position: sticky;
   inset-block-start: 0;
@@ -92,7 +88,6 @@
   color: transparent;
 }
 
-/* ---------- Itens ---------- */
 .shell__nav {
   flex: 1;
   min-height: 0;
@@ -132,8 +127,6 @@
   background: var(--surface-2);
 }
 
-/* Marca da seção ativa, na cor da marca. Fica dentro do botão: a lista tem
-   rolagem própria e recortaria uma marca posicionada para fora dele. */
 .shell__nav-item[aria-current="page"]::before {
   content: "";
   position: absolute;
@@ -162,7 +155,6 @@
   border-radius: var(--radius-full);
 }
 
-/* ---------- Pé da lateral ---------- */
 .shell__side-foot {
   display: flex;
   flex-direction: column;
@@ -201,9 +193,6 @@
   color: var(--text-secondary);
 }
 
-/* ==========================================================================
-   Área principal
-   ========================================================================== */
 .shell__main {
   display: flex;
   flex-direction: column;
@@ -264,9 +253,6 @@
     var(--space-16);
 }
 
-/* ==========================================================================
-   Barra inferior (celular)
-   ========================================================================== */
 .shell__tabbar {
   display: none;
   position: fixed;
@@ -325,11 +311,6 @@
   text-align: center;
 }
 
-/* ==========================================================================
-   Pontos de quebra
-   ========================================================================== */
-
-/* Lateral estreita: só ícones. */
 @media (1000px <= width <= 1200px) {
   .shell {
     grid-template-columns: var(--sidenav-width-compact) minmax(0, 1fr);
@@ -359,7 +340,6 @@
   }
 }
 
-/* Tablet e celular: lateral sai, barra inferior entra. */
 @media (width <= 1000px) {
   .shell {
     grid-template-columns: minmax(0, 1fr);

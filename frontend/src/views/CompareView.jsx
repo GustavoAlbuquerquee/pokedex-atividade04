@@ -7,16 +7,6 @@ import Icon from "../components/ui/Icon";
 import { comparePokemon } from "../services/pokedexInsights";
 import "./CompareView.css";
 
-/**
- * Comparação entre dois Pokémon.
- *
- * O estado dos dois lados vive no hook `useCompare` (persistido), e não aqui:
- * assim o usuário pode marcar Pokémon para comparar direto na grade da Pokédex,
- * voltar para esta tela e encontrar a escolha de pé.
- *
- * Só o índice do seletor aberto é estado local — é informação de interface, que
- * não precisa sobreviver a nada.
- */
 export default function CompareView({ compare, onOpenPokemon, onGoToPokedex }) {
   const [picking, setPicking] = useState(null);
   const [a, b] = compare.pair;

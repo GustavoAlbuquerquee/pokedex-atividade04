@@ -17,7 +17,6 @@
   border-color: var(--border-default);
 }
 
-/* Realce ao chegar pelo link "ver treinador" dos detalhes. */
 .trainer-card.is-highlighted {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
   box-shadow:
@@ -25,7 +24,6 @@
     0 24px 48px -28px color-mix(in srgb, var(--accent) 75%, transparent);
 }
 
-/* ---------- Cabeçalho ---------- */
 .trainer-card__head {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -98,7 +96,6 @@
   color: var(--text-secondary);
 }
 
-/* ---------- Insígnias ---------- */
 .trainer-card__badges {
   display: flex;
   flex-wrap: wrap;
@@ -125,7 +122,6 @@
   opacity: 1;
 }
 
-/* ---------- Time ---------- */
 .trainer-card__team {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
