@@ -58,7 +58,7 @@
   color: var(--brand-black);
   background: var(--brand-gradient);
   border-radius: var(--radius-sm);
-  box-shadow: 0 8px 20px -10px rgb(21 88 201 / 85%);
+  box-shadow: 0 8px 20px -10px rgb(31 58 43 / 85%);
 }
 
 .shell__brand-text {

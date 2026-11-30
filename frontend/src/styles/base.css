@@ -27,25 +27,6 @@ body {
   overflow-x: hidden;
 }
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      62rem 42rem at 12% -8%,
-      rgb(21 88 201 / calc(var(--aura-strength) * 0.3)),
-      transparent 62%
-    ),
-    radial-gradient(
-      52rem 38rem at 92% 4%,
-      rgb(212 255 36 / calc(var(--aura-strength) * 0.12)),
-      transparent 60%
-    );
-}
-
 body::after {
   content: "";
   position: fixed;

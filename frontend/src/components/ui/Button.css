@@ -37,13 +37,13 @@
   color: var(--accent-ink);
   background: var(--accent-strong);
   border-color: transparent;
-  box-shadow: 0 8px 22px -12px rgb(21 88 201 / 85%);
+  box-shadow: 0 8px 22px -12px rgb(31 58 43 / 85%);
 }
 
 .btn--primary:hover:not(:disabled) {
   background: var(--accent-strong);
   filter: brightness(1.14);
-  box-shadow: 0 12px 28px -12px rgb(21 88 201 / 95%);
+  box-shadow: 0 12px 28px -12px rgb(31 58 43 / 95%);
 }
 
 .btn--ghost {
