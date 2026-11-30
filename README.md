@@ -3,7 +3,7 @@
 **Atividade 04 · Pokédex com Spring Boot + MongoDB**
 Desenvolvimento e Integração de Aplicações Web · PUC Minas · Prof. João Paulo Aramuni
 
-**Dupla:** (nomes)
+**Aluno:** Gustavo Albuquerque Lourenço Mattos de Castro (atividade feita individualmente)
 
 ![Lista de Pokémon](docs/01-lista-pokemons.png)
 
