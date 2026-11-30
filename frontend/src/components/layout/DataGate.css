@@ -1,0 +1,44 @@
+.data-gate {
+  align-items: center;
+  text-align: center;
+}
+
+.data-gate__spinner {
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 3px solid var(--border-default);
+  border-top-color: var(--accent);
+  border-radius: var(--radius-full);
+  animation: atlas-spin 0.8s linear infinite;
+}
+
+.app-notice {
+  position: fixed;
+  inset-block-end: calc(var(--space-6) + env(safe-area-inset-bottom));
+  inset-inline-start: 50%;
+  z-index: var(--z-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: calc(100vw - var(--space-8));
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-primary);
+  background: var(--surface-raised);
+  border: 1px solid color-mix(in srgb, var(--success) 45%, transparent);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+  transform: translateX(-50%);
+  animation: atlas-fade var(--duration-base) var(--ease-out) both;
+}
+
+.app-notice svg {
+  color: var(--success);
+}
+
+@media (max-width: 1000px) {
+  .app-notice {
+    inset-block-end: calc(var(--mobile-nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+  }
+}
